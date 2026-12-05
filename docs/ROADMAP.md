@@ -283,7 +283,7 @@ da dichiarare accanto alla campagna MVP; nessuna e' ancora misurata con modelli 
 3. **Validita' del giudice (R1.9).** Anche fra persone l'accordo sull'estetica di pagine web e' modesto (Fleiss κ
    0,26-0,46, Design2Code 2403.03163). La soglia di accettazione del giudice e il piano B vanno scritti prima di
    vedere i voti.
-4. **Il rivale semplice (D49, R2.4).** Se la cascata V o Plan/Execute H costano quanto C a qualita' pari, lo sciame
+4. **Il rivale semplice (D49, R2.4).** Se la cascata V o Plan/Execute H costano quanto C con qualita' non inferiore, lo sciame
    non aggiunge nulla su questi compiti. Le condizioni sono scritte prima delle misure (`TESI_master.md` §0.2): V
    conviene su B se `a > c_D`; C batte V sul costo, in prima approssimazione, se la quota di Opus `q` resta sotto
    `1 − a`. Il pilota da' i primi valori di `a` e della quota di Opus in H: se V o H arrivano vicini a B gia' li',

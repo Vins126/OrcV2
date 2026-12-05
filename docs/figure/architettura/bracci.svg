@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="960" height="640" fill="#fff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="bold">I bracci nelle stesse condizioni (campagna MVP)</text>
+
+  <!-- prompt comune -->
+  <rect x="290" y="50" width="380" height="56" rx="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="480" y="73" text-anchor="middle" font-weight="bold">Prompt uguale per tutti</text>
+  <text x="480" y="93" text-anchor="middle" font-size="12">testo del compito · cornice · contratto delle rotte · data-testid</text>
+
+  <!-- ambiente comune -->
+  <rect x="40" y="130" width="880" height="270" rx="8" fill="#eef4fb" stroke="#4a78a8" stroke-dasharray="6 4"/>
+
+  <line x1="480" y1="106" x2="160" y2="196" stroke="#333" marker-end="url(#f)"/>
+  <line x1="480" y1="106" x2="480" y2="196" stroke="#333" marker-end="url(#f)"/>
+  <line x1="480" y1="106" x2="800" y2="196" stroke="#333" marker-end="url(#f)"/>
+
+  <!-- B -->
+  <rect x="70" y="198" width="180" height="120" rx="6" fill="#fff" stroke="#333"/>
+  <text x="160" y="222" text-anchor="middle" font-weight="bold">B</text>
+  <text x="160" y="244" text-anchor="middle">un agente</text>
+  <text x="160" y="264" text-anchor="middle">Opus 5.5</text>
+  <text x="160" y="296" text-anchor="middle" font-size="12">guarda il sito con view_site</text>
+
+  <!-- C -->
+  <rect x="315" y="198" width="330" height="120" rx="6" fill="#fff" stroke="#333"/>
+  <text x="480" y="222" text-anchor="middle" font-weight="bold">C — lo sciame (OrcV2)</text>
+  <text x="480" y="244" text-anchor="middle">piano: Opus 5.5</text>
+  <text x="480" y="264" text-anchor="middle">pezzi: DeepSeek V4.1 Flash o Kimi K3.1 Pro</text>
+  <text x="480" y="284" text-anchor="middle">correzione (al massimo una): Opus 5.5</text>
+  <text x="480" y="306" text-anchor="middle" font-size="12">dettaglio nella figura dello sciame</text>
+
+  <!-- D -->
+  <rect x="710" y="198" width="180" height="120" rx="6" fill="#fff" stroke="#333"/>
+  <text x="800" y="222" text-anchor="middle" font-weight="bold">D</text>
+  <text x="800" y="244" text-anchor="middle">un agente</text>
+  <text x="800" y="264" text-anchor="middle">DeepSeek V4.1 Flash</text>
+  <text x="800" y="296" text-anchor="middle" font-size="12">guarda il sito con view_site</text>
+
+
+  <line x1="160" y1="318" x2="160" y2="430" stroke="#333" marker-end="url(#f)"/>
+  <line x1="480" y1="318" x2="480" y2="430" stroke="#333" marker-end="url(#f)"/>
+  <line x1="800" y1="318" x2="800" y2="430" stroke="#333" marker-end="url(#f)"/>
+
+  <text x="490" y="420" font-size="12">sito consegnato: start.sh sulla porta 8080</text>
+  <!-- cancello -->
+  <rect x="70" y="432" width="820" height="50" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="480" y="453" text-anchor="middle" font-weight="bold">Cancello (gate.py), registrato per ogni run</text>
+  <text x="480" y="472" text-anchor="middle" font-size="12">si avvia entro 60 s? · / risponde con HTTP &lt; 400? · nessun errore JavaScript al caricamento?</text>
+
+  <!-- V -->
+  <rect x="70" y="500" width="300" height="50" rx="6" fill="#fff" stroke="#333" stroke-dasharray="4 3"/>
+  <text x="220" y="521" text-anchor="middle" font-weight="bold">V — cascata (non eseguita)</text>
+  <text x="220" y="540" text-anchor="middle" font-size="12">sito di D se il cancello lo accetta, altrimenti di B</text>
+
+  <!-- valutazione -->
+  <rect x="430" y="500" width="460" height="110" rx="6" fill="#f0f7ee" stroke="#38703a"/>
+  <text x="660" y="522" text-anchor="middle" font-weight="bold">Valutazione, dopo la run e senza rete</text>
+  <text x="660" y="544" text-anchor="middle" font-size="12">«funziona»: script d'interazione scritto prima (0–100)</text>
+  <text x="660" y="562" text-anchor="middle" font-size="12">«piace»: giudice a coppie contro B, nei due ordini (−2..+2)</text>
+  <text x="660" y="580" text-anchor="middle" font-size="12">costo: dal ledger di ogni chiamata</text>
+  <text x="660" y="600" text-anchor="middle" font-size="12" font-style="italic">nessun agente vede script, domande o siti di riferimento</text>
+  <line x1="660" y1="482" x2="660" y2="498" stroke="#333" marker-end="url(#f)"/>
+  <text x="668" y="495" font-size="11">poi</text>
+  <rect x="50" y="344" width="860" height="48" fill="#eef4fb"/>
+  <text x="56" y="362" font-weight="bold" fill="#2c5282">Ambiente comune: sandbox Docker, stessi strumenti, skill obbligatorie, tetti uguali</text>
+  <text x="56" y="384" font-size="12" fill="#2c5282">bash · read_file · write_file · view_site · load_skill — 2 GB, 1024 processi, 300 s per comando — 80 iterazioni per agente — 5 $ per run</text>
+  <line x1="160" y1="392" x2="160" y2="430" stroke="#333" marker-end="url(#f)"/>
+  <line x1="480" y1="392" x2="480" y2="430" stroke="#333" marker-end="url(#f)"/>
+  <line x1="800" y1="392" x2="800" y2="430" stroke="#333" marker-end="url(#f)"/>
+</svg>

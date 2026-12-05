@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="960" height="760" fill="#fff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="bold">Il giro dello sciame C (swarm.py, versione della campagna MVP)</text>
+
+  <!-- tetto di squadra -->
+  <rect x="20" y="48" width="920" height="700" rx="8" fill="none" stroke="#9b2c2c" stroke-dasharray="6 4"/>
+  <text x="36" y="68" font-size="12" fill="#9b2c2c">Tetto di squadra (Team): un solo limite in dollari per tutti gli agenti — al tetto non parte altro lavoro e si consegna ciò che c'è</text>
+
+  <!-- 1 piano -->
+  <rect x="300" y="84" width="360" height="66" rx="6" fill="#fbeee9" stroke="#c8553d"/>
+  <text x="480" y="106" text-anchor="middle" font-weight="bold">1 · Piano — Opus 5.5 (planner)</text>
+  <text x="480" y="125" text-anchor="middle" font-size="12">vede compito, contratto delle rotte, prezzi dei worker</text>
+  <text x="480" y="142" text-anchor="middle" font-size="12">scrive un piano JSON: stile, pezzi, file, dipendenze, worker</text>
+
+  <line x1="480" y1="150" x2="480" y2="178" stroke="#333" marker-end="url(#f)"/>
+
+  <!-- 2 validatore -->
+  <rect x="300" y="180" width="360" height="66" rx="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="480" y="202" text-anchor="middle" font-weight="bold">2 · Validatore (swarm_plan.py, senza modelli)</text>
+  <text x="480" y="221" text-anchor="middle" font-size="12">file non condivisi · dipendenze esistenti e senza cicli</text>
+  <text x="480" y="238" text-anchor="middle" font-size="12">ogni rotta con un solo responsabile · worker ammesso</text>
+
+  <!-- ritorno al planner -->
+  <path d="M660,213 L740,213 L740,117 L662,117" fill="none" stroke="#333" stroke-dasharray="5 3" marker-end="url(#f)"/>
+  <text x="748" y="150" font-size="12">rifiutato: l'errore</text>
+  <text x="748" y="166" font-size="12">torna al planner</text>
+  <text x="748" y="182" font-size="12">(3 tentativi in tutto,</text>
+  <text x="748" y="198" font-size="12">poi «plan_failed»)</text>
+
+  <line x1="480" y1="246" x2="480" y2="276" stroke="#333" marker-end="url(#f)"/>
+  <text x="490" y="266" font-size="12">valido</text>
+
+  <!-- 3 ondate -->
+  <rect x="60" y="278" width="840" height="210" rx="8" fill="#eef6ee" stroke="#5b8c5a"/>
+  <text x="76" y="300" font-weight="bold">3 · Ondate: i pezzi senza dipendenze fra loro girano in parallelo (fino a 4), sullo stesso workspace</text>
+
+  <text x="90" y="336" font-size="12" font-weight="bold">ondata 0</text>
+  <rect x="170" y="318" width="170" height="32" rx="4" fill="#fff" stroke="#5b8c5a"/>
+  <text x="255" y="339" text-anchor="middle" font-size="12">scheletro · DeepSeek</text>
+
+  <text x="90" y="392" font-size="12" font-weight="bold">ondata 1</text>
+  <rect x="170" y="374" width="170" height="32" rx="4" fill="#fff" stroke="#5b8c5a"/>
+  <text x="255" y="395" text-anchor="middle" font-size="12">pezzo A · DeepSeek</text>
+  <rect x="360" y="374" width="170" height="32" rx="4" fill="#fff" stroke="#5b8c5a"/>
+  <text x="445" y="395" text-anchor="middle" font-size="12">pezzo B · DeepSeek</text>
+  <rect x="550" y="374" width="170" height="32" rx="4" fill="#fff" stroke="#d9a441"/>
+  <text x="635" y="395" text-anchor="middle" font-size="12">pezzo C · Kimi</text>
+
+  <text x="90" y="448" font-size="12" font-weight="bold">ondata 2</text>
+  <rect x="360" y="430" width="170" height="32" rx="4" fill="#fff" stroke="#5b8c5a"/>
+  <text x="445" y="451" text-anchor="middle" font-size="12">pezzo D · DeepSeek</text>
+
+  <line x1="255" y1="350" x2="255" y2="372" stroke="#333" marker-end="url(#f)"/>
+  <line x1="255" y1="350" x2="445" y2="372" stroke="#333" marker-end="url(#f)"/>
+  <line x1="255" y1="350" x2="635" y2="372" stroke="#333" marker-end="url(#f)"/>
+  <line x1="445" y1="406" x2="445" y2="428" stroke="#333" marker-end="url(#f)"/>
+
+  <text x="740" y="336" font-size="11">esempio di piano:</text>
+  <text x="740" y="352" font-size="11">l'ondata di un pezzo è</text>
+  <text x="740" y="368" font-size="11">la lunghezza del cammino</text>
+  <text x="740" y="384" font-size="11">di dipendenze più lungo</text>
+  <text x="740" y="420" font-size="11">fermato dal limite di</text>
+  <text x="740" y="436" font-size="11">iterazioni: parziale, i</text>
+  <text x="740" y="452" font-size="11">dipendenti partono;</text>
+  <text x="740" y="468" font-size="11">altri fallimenti: saltati</text>
+  <text x="76" y="480" font-size="12">a fine ondata, controllo dei file: file di pezzi già chiusi modificati da altri · file temporanei senza proprietario</text>
+
+  <line x1="480" y1="488" x2="480" y2="516" stroke="#333" marker-end="url(#f)"/>
+
+  <!-- 4 cancello -->
+  <rect x="300" y="518" width="360" height="66" rx="6" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="480" y="540" text-anchor="middle" font-weight="bold">4 · Cancello (gate.py)</text>
+  <text x="480" y="559" text-anchor="middle" font-size="12">si avvia entro 60 s · / con HTTP &lt; 400</text>
+  <text x="480" y="576" text-anchor="middle" font-size="12">nessun errore JavaScript al caricamento</text>
+
+  <!-- ramo ok -->
+  <line x1="300" y1="551" x2="180" y2="551" stroke="#333"/>
+  <line x1="180" y1="551" x2="180" y2="676" stroke="#333" marker-end="url(#f)"/>
+  <text x="70" y="600" font-size="12">accettato, pezzi</text>
+  <text x="70" y="616" font-size="12">completi, nessun</text>
+  <text x="70" y="632" font-size="12">problema nei file</text>
+
+  <!-- ramo correzione -->
+  <line x1="660" y1="551" x2="780" y2="551" stroke="#333"/>
+  <line x1="780" y1="551" x2="780" y2="588" stroke="#333" marker-end="url(#f)"/>
+  <text x="672" y="526" font-size="12">altrimenti, se il tetto</text>
+  <text x="672" y="542" font-size="12">non è raggiunto</text>
+  <rect x="640" y="590" width="280" height="70" rx="6" fill="#f6e6e2" stroke="#7a2e22"/>
+  <text x="780" y="612" text-anchor="middle" font-weight="bold">5 · Correzione — Opus 5.5 nuovo</text>
+  <text x="780" y="631" text-anchor="middle" font-size="12">riceve piano, motivo, pezzi incompleti,</text>
+  <text x="780" y="648" text-anchor="middle" font-size="12">problemi dei file · una sola volta</text>
+  <line x1="780" y1="660" x2="780" y2="676" stroke="#333"/>
+  <line x1="780" y1="676" x2="560" y2="676" stroke="#333"/>
+  <line x1="560" y1="676" x2="560" y2="690" stroke="#333" marker-end="url(#f)"/>
+  <text x="600" y="672" font-size="12">cancello ripetuto</text>
+
+  <!-- consegna -->
+  <rect x="120" y="692" width="720" height="44" rx="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="480" y="712" text-anchor="middle" font-weight="bold">Consegna del sito così com'è</text>
+  <text x="480" y="729" text-anchor="middle" font-size="12">registro: sciame/swarm.jsonl (piano, pezzi, controlli, cancello, correzione, costo per agente) e sciame/plan.json</text>
+</svg>

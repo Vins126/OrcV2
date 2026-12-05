@@ -8,12 +8,20 @@
 
 ## 0. La tesi in una frase (e come ottimizzazione)
 
-> *Un **sistema multi-agente** che affida il lavoro a **modelli economici** e decide quando passare al modello forte
-> **verificando il sito eseguito**, invece di prevederlo, ottiene una **riduzione di costo significativa** **a parità
-> di qualità** rispetto a una **baseline mono-modello** (Opus 5.5), nella **generazione di siti web**; e la tesi
-> misura **quanto del risparmio spiega ciascuna leva** rispetto a politiche più semplici con gli stessi modelli.*
+> **Domanda di ricerca.** *Nella **generazione di siti web**, un **sistema multi-agente** in cui un modello forte
+> pianifica, **modelli economici** eseguono e la **verifica del sito eseguito** decide quando ricorrere al forte,
+> costa significativamente meno di un **modello forte da solo** (Opus 5.5) con gli stessi strumenti, senza che la
+> qualità peggiori di più di un margine τ fissato prima delle misure?*
+>
+> **Domanda secondaria.** *Quanto del risparmio resta con **politiche più semplici** sugli stessi modelli (il
+> modello economico da solo, la cascata economico → forte)?*
+>
+> **Esito della campagna MVP (5 compiti, §5.13-5.14).** Costo: dimostrato, C/B = 0,51 [0,40; 0,63]. Qualità: non
+> inferiorità **non dimostrata** su «funziona» (limite basso −11,7 contro −τ = −10) per la bassa potenza di 5
+> compiti; «piace» solo descrittiva. Il modello economico da solo costa il 4% di B e la cascata coincide con lui.
 
-Formulazione del 23 ottobre 2026 (D48, D49). Quella precedente diceva «sistema multi-agente con **cost-routing**»:
+Formulazione del 30 novembre 2026, allineata a `PROTOCOLLO.md` §1. Quella del 23 ottobre (D48, D49) diceva «ottiene
+una riduzione di costo significativa a parità di qualità»: era un'ipotesi scritta come se fosse un risultato. Quella precedente diceva «sistema multi-agente con **cost-routing**»:
 il routing che prevede in anticipo il modello sufficiente esce dal piano (§3, motivi in D48).
 
 Formulata come problema: **minimizza il costo, soggetto a qualità ≥ soglia τ.**
@@ -134,7 +142,7 @@ D: è lì che scomposizione e critico devono valere qualcosa. Il risultato si ri
 - **Modelli economici con verifica eseguibile** (fino al 22 ottobre 2026: «cost-routing»): il lavoro va
   all'economico, un cancello gratuito che esegue il sito decide se tenerlo o passare al forte (D48). È il "come" del
   risparmio.
-- **Valutazione**: il "*a parità di qualità*" — co-centrale, la più difficile, dove il professore spingerà. Usa lo
+- **Valutazione**: il "*qualità non inferiore di più di τ*" — co-centrale, la più difficile, dove il professore spingerà. Usa lo
   stesso renderer del cancello, ma con script e domande che il sistema non vede mai.
 - **Validazione**: baseline vs sistema, variabili controllate → rende il lavoro **scienza**. Dal 23 ottobre 2026
   comprende la **scala di politiche** B, D, V, H, C (D49): il sistema si confronta anche con le alternative più
@@ -237,6 +245,73 @@ frontiera di Pareto costo/qualità**. I tier al massimo come *prior morbido*.
 ---
 
 ## 4. Architettura & topologia (substrato)
+
+### 4.1 Il sistema misurato nella campagna MVP (riscritto il 5 dic 2026)
+
+Questa sezione descrive OrcV2 **com'era nelle run valide della campagna MVP**, cioe' la versione che ha prodotto i
+numeri di §5.13. Fonte: il codice a quei commit, non quello di oggi.
+
+**Versione del codice.** Le run non registrano il commit; lo si ricava dagli orari. `mvp-C` (000098, 000058; dal 7
+nov 19:03 all'8 nov 11:26) e `mvp-C-r2` (000040; 8 nov 12:33-13:31) partono dopo il commit `64f693f` (7 nov 19:01) e
+prima di `87a7052` (8 nov 15:01); `mvp-C2-842` e `mvp-C2-684` (8 nov 14:03-14:59) girano con le due correzioni poi
+committate in `87a7052` (§5.14, «Versioni del codice di C»). Limite: modifiche non committate fra un commit e
+l'altro non sono ricostruibili.
+
+**Figure.** `docs/figure/architettura/bracci.svg` (i bracci nelle stesse condizioni) e
+`docs/figure/architettura/sciame.svg` (il giro dello sciame). Bozze preparate con l'assistente e da verificare
+contro il codice; la figura `docs/architettura.svg` resta valida solo per la contabilita' di una chiamata (§9).
+
+**Le condizioni comuni (tutti i bracci).** Ogni agente e' un ciclo ReAct (`agent.py`): il modello sceglie uno
+strumento, l'harness lo esegue nella sandbox e restituisce l'esito, fino alla risposta finale o a un tetto. Gli
+strumenti sono gli stessi per tutti (`tools/`: `bash`, `read_file`, `write_file`, `view_site`, `load_skill`), con
+skill obbligatorie caricate prima di lavorare. La sandbox e' un container Docker (2 GB, 1024 processi, 300 s per
+comando, rete con firewall durante la generazione). Ogni chiamata passa dalla contabilita' (§9): ledger per run,
+tetto in dollari. Il sito si consegna con `start.sh` sulla porta 8080.
+
+**B e D** sono un solo agente: B con Opus 5.5, D con DeepSeek V4.1 Flash. Nessun piano, nessuna correzione
+automatica: l'agente vede il sito con `view_site` (avvio, stato HTTP, errori JavaScript, screenshot) e decide da
+se' quando ha finito. Alla fine di ogni run, di qualunque braccio, il programma della campagna registra il verdetto
+del cancello sul sito consegnato, prima della valutazione (`webcampaign.py`). **V** non si esegue: si compone dalle
+run di B e D con quel verdetto.
+
+**C, lo sciame** (`swarm.py`, `run_swarm`). Il giro e' piano → ondate → cancello → al massimo una correzione:
+1. *Piano.* Un agente Opus (ruolo `planner`, skill di design) riceve il compito, il contratto delle rotte e i
+   prezzi dei worker, e risponde con un piano JSON: stile comune, pezzi con file, descrizione, dipendenze e
+   worker scelto (DeepSeek `worker_cheap` o Kimi `worker`), contratto delle risposte.
+2. *Validatore* (`swarm_plan.parse_plan`). Controlla senza modelli: JSON valido, pezzi con id unico e file non
+   vuoti, nessun file condiviso fra pezzi o fuori dal workspace, worker ammesso, dipendenze esistenti e senza
+   cicli, ogni rotta del contratto con un solo responsabile e con la forma della risposta. Se il piano e'
+   rifiutato, l'errore torna allo stesso planner: al massimo 3 tentativi in tutto, poi `plan_failed`.
+3. *Ondate.* Le dipendenze formano un grafo aciclico; l'ondata k contiene i pezzi il cui cammino di dipendenze piu'
+   lungo e' k. I pezzi di un'ondata girano in parallelo (fino a 4) sullo stesso workspace, ognuno con un agente
+   nuovo del modello scelto. Un pezzo fermato dal limite di iterazioni conta come parziale e lascia partire chi ne
+   dipende; ogni altro fallimento fa saltare solo i suoi dipendenti. A fine ondata un controllo dei file segnala
+   file di pezzi gia' chiusi modificati da altri e file temporanei senza proprietario.
+4. *Cancello* (`gate.py`). Dopo l'ultima ondata il sito si avvia nel renderer: accettato se `start.sh` apre la
+   porta entro 60 s, `/` risponde con stato HTTP < 400 e non ci sono errori JavaScript al caricamento.
+5. *Correzione.* Se il cancello rifiuta, se restano pezzi incompleti o se il controllo dei file ha segnalato
+   qualcosa, un agente Opus **nuovo** riceve piano, motivo del rifiuto, pezzi incompleti e problemi dei file, e
+   corregge una sola volta; poi il cancello si ripete e il sito si consegna com'e'.
+6. *Tetto di squadra* (`agent_factory.Team`). Un solo tetto in dollari per tutta la squadra: raggiunto il tetto
+   non parte altro lavoro e si consegna cio' che c'e'.
+Registro: `sciame/swarm.jsonl` (piano, pezzi, controlli dei file, cancello, correzione, costo per agente) e
+`sciame/plan.json`.
+
+**Cosa il sistema non vede.** Ne' il cancello ne' gli agenti vedono gli script di «funziona», le domande del
+giudice o i siti di riferimento: la valutazione gira dopo, in un container senza rete (cap. 6 della tesi).
+
+### 4.2 Modifiche allo sciame dopo la campagna (non misurate)
+
+Commit `cac16c4` (8 nov 2026, 18:15), migliorie MS-1, MS-3, MS-5, MS-6, MS-7 (docstring di `swarm.py`): voci del
+contratto che non sono rotte diventano note comuni invece di far rifiutare il piano; lo scheletro e' solo cablaggio;
+tanti posti in parallelo quanti la sandbox e un ordine di partenza nell'ondata; la build la esegue il codice dopo
+l'ultima ondata; i `data-testid` si copiano parola per parola. Nessuna run valida le ha usate: in tesi vanno fra gli
+sviluppi, non nella descrizione del sistema misurato.
+
+### 4.3 L'idea di partenza (agosto-ottobre 2026, superata)
+
+Il testo che segue e' la storia del progetto (fonte per il capitolo «come il progetto e' cambiato»): router, team su
+git e blackboard non esistono nel sistema misurato.
 
 **Principio:** NON Map-Reduce con merge finale. Il software è un **artefatto condiviso interdipendente
 che cresce incrementalmente** → modello **"team su git"**:
@@ -577,6 +652,18 @@ quasi tutto il codice e ne sono il 22%; i due pezzi affidati a Kimi il 15%. Il p
 rifiutato dal validatore in 4 compiti su 5 per voci della tabella che non erano rotte, e il secondo tentativo e'
 costato 0,99 $, il 14% della spesa di C. Il risparmio di C su B viene da quanto poco scrive Opus, non da quanto lavorano i worker.
 
+**Le condizioni di §0.1-0.2 a confronto con le misure** (aggiunto il 30 nov 2026; `python -m analisi.rapporto`,
+§5 del rapporto). Rapporti fra somme sui 5 compiti, costo di B al denominatore:
+- **q** (spesa di Opus in C, piano e correzione) = 4,58 / 14,02 = **0,327**: ben sotto la soglia di 0,85 oltre la
+  quale lo sciame non converrebbe. La previsione regge.
+- **termine dei worker** (`m/r`) = 2,61 / 14,02 = **0,186**, contro una previsione di al massimo 0,15: smentita
+  di poco, per i due pezzi affidati a Kimi. I soli worker DeepSeek valgono 0,111.
+- **m/r + q = 0,513**, uguale al rapporto C/B misurato.
+- **a** (quota di compiti in cui il cancello accetta il sito di D) = **1**; la condizione `q < 1 − a` di §0.2 e'
+  falsa: C costa piu' di V, che qui coincide con D.
+- `m` e `r` non si riportano separati: la formula presuppone un solo modello economico, mentre in C il planner ha
+  scelto fra DeepSeek V4.1 Flash e Kimi K3.1 Pro, a prezzi diversi.
+
 **Tempo.** Mediana del tempo dall'avvio alla consegna, sulle run non attraversate dallo stop della macchina: B 10
 minuti, D 19, C 31. C lavora in parallelo ma resta il braccio piu' lento: costa meno e consegna dopo.
 
@@ -823,7 +910,7 @@ escalation è già pubblicato.
 ## 9. Contabilità e osservabilità (M2a — implementato)
 
 > **Perché è un capitolo e non un dettaglio implementativo.** Il claim della tesi (§0) è
-> *«riduzione di costo a parità di qualità»*. Un claim del genere è **falsificabile solo se il
+> *«costo significativamente minore con qualità non inferiore di più di τ»*. Un claim del genere è **falsificabile solo se il
 > costo è misurato in modo riproducibile**: senza un apparato di misura, "costa meno" è
 > un'opinione. Questa sezione descrive l'apparato. È anche il primo giro del flywheel (§2.2):
 > gli stessi log servono a tre cose diverse — prova sperimentale, dataset del router,
@@ -982,7 +1069,7 @@ Onestà metodologica — ciascuno è una risposta pronta a un'obiezione:
 11. **τ ha due significati** — soglia sul singolo output (§5.6.4) e non-inferiorità di campagna. Va ancorata alla baseline (§5.11).
 12. **Punti ciechi dello screenshot** — mobile, interazione, animazioni non compaiono in un'immagine ferma.
 13. **Varianza fra esecuzioni** — lo stesso modello produce pagine diverse: decide quante ripetizioni servono.
-14. **Una politica semplice raggiunge lo sciame** (D49) — se V o H costano quanto C a qualità pari, il risultato è
+14. **Una politica semplice raggiunge lo sciame** (D49) — se V o H costano quanto C con qualità non inferiore, il risultato è
     «basta la verifica» o «basta il piano»: la tesi lo riporta come esito, non come fallimento (§0.2).
 15. **Il cancello accetta siti che funzionano ma non piacciono** (D48) — un controllo eseguibile non vede
     l'aspetto. Si misura sulle coppie D-B dei compiti accettati; se la perdita su «piace» è grande, il cancello

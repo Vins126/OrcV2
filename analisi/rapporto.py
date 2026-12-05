@@ -471,6 +471,27 @@ out(f"**Lettura.** I worker DeepSeek fanno quasi tutto il codice ma costano {fmt
     f"({fmt(100*role_tot['worker Kimi']/tot_c,0)}%). La correzione di Opus, quando parte, e' la voce piu' cara della run "
     "(000040: 1,05 $ su 2,76). Il risparmio di C su B viene quindi da quanto poco scrive Opus, non da quanto lavorano i worker.")
 out()
+# Condizioni dichiarate prima delle misure (TESI_master §0.1-0.2): C_C / C_B = m/r + q, V conviene su C se q >= 1 - a.
+cost_b = sum(cost("B", t) for t in TASKS)
+q_opus = (role_tot["piano (Opus)"] + role_tot["correzione (Opus)"]) / cost_b
+leaf = (role_tot["worker DeepSeek"] + role_tot["worker Kimi"]) / cost_b
+leaf_ds = role_tot["worker DeepSeek"] / cost_b
+a_gate = sum(1 for t in TASKS if BY[("D", t)]["gate_accepted"]) / len(TASKS)
+RESULTS["ipotesi"] = {"q": q_opus, "foglie": leaf, "foglie_deepseek": leaf_ds, "a": a_gate}
+out("**Condizioni dichiarate prima delle misure** (`TESI_master.md` §0.1-0.2), come rapporti fra somme sui 5 compiti, "
+    f"con il costo di B ({fmt(cost_b)} $) al denominatore:")
+out()
+out("| Grandezza | Definizione | Previsione | Misura |")
+out("|---|---|---|---|")
+out(f"| q | spesa di Opus in C (piano + correzione) / costo di B | < 0,85 perche' C convenga | {fmt(q_opus,3)} |")
+out(f"| m/r | spesa dei worker di C / costo di B | ≤ 0,15 | {fmt(leaf,3)} (solo DeepSeek: {fmt(leaf_ds,3)}) |")
+out(f"| m/r + q | = C_C / C_B | < 1 | {fmt(leaf+q_opus,3)} |")
+out(f"| a | quota di compiti in cui il cancello accetta il sito di D | — | {fmt(a_gate,2)} |")
+out(f"| q < 1 − a | C costa meno di V (approssimazione di §0.2) | — | {'vera' if q_opus < 1 - a_gate else 'falsa'} |")
+out()
+out("Il termine dei worker si riporta come una sola grandezza: la formula presuppone un solo modello economico, mentre in C "
+    "il planner ha scelto fra DeepSeek V4.1 Flash e Kimi K3.1 Pro, a prezzi diversi; `m` e `r` separati non sono definiti.")
+out()
 svg_stack(HERE / "costo_sciame.svg", "Sciame C: costo per ruolo e compito", stack_rows,
           ["piano (Opus)", "worker DeepSeek", "worker Kimi", "correzione (Opus)"],
           {"piano (Opus)": "#c8553d", "worker DeepSeek": "#5b8c5a", "worker Kimi": "#d9a441", "correzione (Opus)": "#7a2e22"},
