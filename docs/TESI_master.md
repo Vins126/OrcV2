@@ -548,6 +548,9 @@ Per compito (costo in dollari / funziona / piace contro B):
 | 684 | 1,51 / 100 / rif. | 0,72 / 100 / −2,0 | 0,12 / 100 / −1,0 |
 | 842 | 1,63 / 88,9 / rif. | 0,92 / 66,7 / −1,5 | 0,12 / 88,9 / 0 |
 
+La run di B su 000040 si e' fermata alla rete di sicurezza di 5 $ per run (esito `budget_exhausted`, 5,26 $):
+come previsto da `PROTOCOLLO.md` §0 conta com'e' e si dichiara qui; effetti in §5.14.
+
 **Esito della regola di §10 (C contro B).**
 - **Costo: «C costa meno» e' dimostrato.** Rapporto C/B 0,513, intervallo [0,397; 0,625], tutto sotto 1; test t
   sui logaritmi dei rapporti per compito p = 0,007.
@@ -608,7 +611,19 @@ uno sciame.
 sono state eseguite con il codice dello sciame precedente alle correzioni dell'8 novembre: lo scheletro non sapeva
 di essere l'unico pezzo attivo, e la correzione partiva anche quando lo scheletro arrivava al limite di iterazioni
 con il cancello che accettava il sito. Con la regola nuova la correzione non sarebbe partita su 000058 e 000040. Le
-run di 842 e 684 sono state eseguite con il codice corretto.
+run di 842 e 684 sono state eseguite con il codice corretto. Il codice dello sciame oggi nel repository e' una
+versione successiva alla campagna (migliorie MS-1, MS-3, MS-5, MS-6 e MS-7 dell'8 novembre, `ROADMAP.md`), mai
+eseguita con modelli veri: le cifre di §5.13 non la descrivono.
+
+**B su 000040 fermato dal tetto di spesa.** La run valida di B su 000040 (`mvp-B-r2`) si e' fermata alla rete di
+sicurezza di 5 $ per run, dopo 42 iterazioni e 5,26 $: il tetto si controlla prima di ogni chiamata, quindi lo si
+supera dell'ultima. Per la regola di `PROTOCOLLO.md` §0 la run conta com'e'. Al momento dell'arresto B era in
+verifica: l'ultima `write_file` (un file di test) e' la 34ª delle 55 chiamate a strumenti, le 21 successive sono
+`bash` e `view_site`; non si puo' escludere che quei comandi `bash` modificassero i sorgenti. Due effetti di segno
+opposto: il costo di B su questo compito e' troncato, quindi il rapporto C/B e' se mai prudente; il «funziona» di
+B (77,8) potrebbe essere piu' basso di quello di una run arrivata alla chiusura. Escluso 000040, la differenza
+media di «funziona» C − B sui quattro compiti restanti sarebbe −3,5 invece di +1,7 (calcolo): la conclusione
+«non dimostrato» non cambia.
 
 **Pagine viste dal giudice.** Il giudice vede sempre la pagina `/`, ma non e' la stessa pagina per tutti: su 000040
 la `/` di D e' il carrello, mentre quella di B e' la pagina principale. Il voto D-B di 000040 confronta quindi
