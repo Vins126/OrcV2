@@ -1,9 +1,7 @@
 # Registro delle fonti della tesi
 
 Una riga per fonte. Una fonte entra nella tesi solo con stato **verificato**: aperta la fonte primaria, controllata
-l'affermazione che le attribuiamo, annotato dove lo dice. Le descrizioni qui sotto vengono dai documenti di progetto
-(`docs/TESI_master.md` §7, `docs/PIANO_completo.md` §2, `.claude/M4_ANALISI_LETTERATURA.md`, `docs/PROTOCOLLO.md`,
-`docs/ROADMAP.md`) e **non sono ancora verificate**: servono solo a sapere cosa cercare.
+l'affermazione che le attribuiamo, annotato dove lo dice. Le righe ancora da verificare riportano ipotesi di lettura dai documenti del progetto. Per le righe verificate vale la formulazione accanto al riferimento puntuale.
 
 Stati: `da verificare` · `verificato` · `diverso` (la fonte dice altro: annotare cosa) · `non trovato`.
 La colonna «Letta da Vincenzo» segna i lavori centrali da leggere davvero, non solo da controllare.
@@ -14,30 +12,32 @@ senza identificativo.
 
 ## Gruppo 1 — Servono ai capitoli 2-3, 6-7 (verificare per primi)
 
+Blocco 1 di 3 chiuso l’11 dicembre 2026. Delle 15 voci esaminate, 13 sono verificate. Per le altre due, «chiusa con limite» indica quale affermazione si può sostenere e quale prova riesaminare durante la stesura. Le caselle nella colonna «Stato» riguardano il controllo della fonte. La lettura personale ha una colonna distinta.
+
 ### Generazione di siti e benchmark
 
-| Fonte | Per cosa la citiamo | Capitolo | Stato | Letta da Vincenzo |
+| Fonte | Affermazione controllata e punto della fonte | Capitolo | Stato | Letta da Vincenzo |
 |---|---|---|---|---|
-| WebGen-Bench, arXiv 2505.03733 | fonte di 3 compiti; casi di prova da cui partono gli script; licenza MIT | 3.3, 6.1 | da verificare | ☐ sì |
-| ArtifactsBench, arXiv 2507.04952 | fonte di 2 compiti e delle coppie di calibrazione; licenza CC BY 4.0 | 3.3, 6.1, 6.6 | da verificare | ☐ sì |
-| WebGen-Agent (identificativo da trovare) | generazione di siti con verifica a ciclo chiuso, vicina al cancello | 3.3, 3.5 | da verificare | ☐ sì |
-| Design2Code, arXiv 2403.03163 | accordo fra giudici e persone sulle pagine web (0,26-0,46) | 3.4 | da verificare | |
-| Visual Aesthetic Benchmark, arXiv 2605.12684 | modelli multimodali sul giudizio estetico: 26,5% contro 68,9% degli esperti | 3.4 | da verificare | |
-| WebDevJudge, arXiv 2510.18560 | giudici e persone concordano circa il 70% sulle pagine web | 3.4 | da verificare | ☐ sì |
-| BigCodeArena, arXiv 2510.08697 | valutazione a preferenza di codice eseguito | 3.4 | da verificare | |
-| WebDev Arena / Design Arena (classifiche) | classifiche Elo a preferenza umana cieca; dato Kimi contro DeepSeek (+15 Elo) | 3.4, 7.2 | da verificare (pagina datata) | |
-| Vibe Design Arena, dataset `datapointai/vibe-design-arena` | 60 siti, 1.770 coppie, 30 voti per coppia, CC-BY-4.0 | 6.7 | da verificare | |
+| WebGen-Bench, Lu et al. | I casi di prova specificano azione e risultato atteso. In Orc i tre compiti selezionati sono 000098, 000040 e 000058. Gli script di Orc riprendono i casi originali. La scheda degli autori indica MIT per i dati. [Articolo, §3.2](https://arxiv.org/html/2505.03733v2#S3.SS2) · [Scheda, License](https://huggingface.co/datasets/luzimu/WebGen-Bench) · [Selezione e riuso in Orc, §§2 e 6](../docs/PROTOCOLLO.md) | 3.3, 6.1 | ☑ verificato | ☐ sì |
+| ArtifactsBench, Zhang et al. | Gli autori pubblicano compiti con checklist e risposte dei modelli. Orc seleziona 842 e 684 e forma le proprie coppie di calibrazione dalle risposte pubblicate. CC BY 4.0 figura nel repository GitHub usato. [Articolo, abstract](https://arxiv.org/abs/2507.04952v2) · [LICENSE, riga 5 della revisione usata per le coppie](https://github.com/Tencent-Hunyuan/ArtifactsBenchmark/blob/88c968b87e150e63de7660937e6dcfb8e7d643cf/LICENSE#L5) · [Compiti](../campaigns/r1_compiti.toml) · [Coppie, campi commit e main](../campaigns/r1_coppie.json) | 3.3, 6.1, 6.6 | ☑ verificato | ☐ sì |
+| WebGen-Agent, Lu et al., arXiv 2509.22644 | L’agente modifica il sito in più passaggi usando descrizioni e punteggi ricavati da schermate e prove dell’interfaccia. Per il confronto con Orc è citabile il ciclo esecuzione–osservazione–correzione. [Articolo, tabella 2 e appendice D](https://arxiv.org/html/2509.22644) | 3.3, 3.5 | ☑ verificato | ☐ sì |
+| Design2Code, Si et al. | Accordo **fra annotatori umani**, misurato con il κ di Fleiss. Con cinque annotatori vale 0,46 nel confronto fra due pagine generate. Nel confronto diretto con l’originale vale 0,32 per la sostituibilità e 0,26 per la preferenza. La precedente attribuzione all’accordo modello–persona era errata. [Articolo, appendice F](https://arxiv.org/html/2403.03163v3#A6) | 3.4 | ☑ verificato (corretto) | |
+| Visual Aesthetic Benchmark, Feng et al. | Su immagini d’arte, fotografia e illustrazione, il sistema migliore individua sia la migliore sia la peggiore in tutti e tre gli ordinamenti nel 26,5% dei compiti. Gli esperti raggiungono il 68,9%. [Articolo, abstract](https://arxiv.org/abs/2605.12684) | 3.4 | ☑ verificato | |
+| WebDevJudge, Li et al. | Nel confronto principale a coppie, GPT-4.1 concorda con il riferimento esperto nel 70,34% dei casi. È il risultato di quel modello in quella configurazione. La tabella riporta esiti diversi per altri giudici. [Articolo, tabella 3, Average/Pair, e commento Result](https://arxiv.org/html/2510.18560v3) | 3.4 | ☑ verificato (precisato) | ☐ sì |
+| BigCodeArena, Zhuo et al. | Le persone eseguono il codice, possono interagire con il risultato ed esprimono una preferenza fra due risposte. [Articolo, abstract](https://arxiv.org/abs/2510.08697v3) | 3.4 | ☑ verificato | |
+| WebDev Arena / Design Arena | WebDev Arena raccoglie voti su due applicazioni e stima la forza relativa dei modelli con il metodo Bradley–Terry. Design Arena pubblica una distinta classifica Website. Il protocollo di Orc registra circa +15 punti per Kimi K3.1 Pro rispetto a DeepSeek V4.1 Flash. Il valore compare nel protocollo del 2 novembre 2026 (revisione `96a43bc`). La [copia del 26 ottobre](https://web.archive.org/web/20261026104000/https://www.designarena.ai/leaderboard?board=website&section=website) incorpora punteggi complessivi e fullstack. Nella [copia del 4 novembre](https://web.archive.org/web/20261104144009/https://www.designarena.ai/leaderboard/) la tabella incorporata `subcategoryBoards`, categoria `website`, sottocategoria `general-purpose`, riporta 1331 per `kimi-k3.1-pro` e 1305 per `deepseek-v4-1-flash-1017` (+26). Rimane da verificare il divario nella categoria Website complessiva alla data della scelta. Citare la cifra solo come informazione fornita al pianificatore di Orc. [WebDev Arena, How It Works e classifica](https://arena.ai/blog/webdev-arena) · [Design Arena, Website](https://intelligence.ai/leaderboard/code/website) · [Cronologia delle modifiche](https://intelligence.ai/changelog) · [Protocollo, §0](../docs/PROTOCOLLO.md) | 3.4, 7.2 | chiusa con limite · riesame §§3.4 e 7.2 | |
+| Vibe Design Arena, Datapoint AI | La scheda dichiara 60 siti, tutte le 1.770 coppie, 30 voti per coppia e licenza CC BY 4.0. Nell’estratto usato da Orc ci sono 60 siti e 1.770 coppie distinte. La somma dei voti per A e B è 30 in 1.631 coppie e da 10 a 29 nelle altre 139. Per i risultati usare i totali effettivi. La causa dello scarto resta indeterminata. [Scheda, Dataset Summary, Subsets e License](https://huggingface.co/datasets/datapointai/vibe-design-arena) · Copia locale: `campaigns/data/vibe/estratto/coppie.json`, campi `votes_a` e `votes_b`. | 6.7 | ☑ verificato (precisato sui dati) | |
 
 ### Giudizio con modelli e accordo
 
-| Fonte | Per cosa la citiamo | Capitolo | Stato | Letta da Vincenzo |
+| Fonte | Affermazione controllata e punto della fonte | Capitolo | Stato | Letta da Vincenzo |
 |---|---|---|---|---|
-| Zheng et al., arXiv 2306.05685 (LLM-as-a-judge, MT-Bench) | giudice a coppie, bias di posizione; accordo senza pareggi | 2.4, 6.6 | da verificare | ☐ sì |
-| Thakur et al., arXiv 2406.12624 | l'accordo percentuale distingue male i giudici; Scott's π | 2.5, 6.6 | da verificare | |
-| Shi et al., arXiv 2406.07791 | bias di posizione piu' forte quando le risposte si somigliano | 2.4 | da verificare | |
-| Scott (1955) | definizione di π | 2.5 | da verificare | |
-| Krippendorff (α; testo di riferimento da scegliere) | α ordinale | 2.5 | da verificare | |
-| Vanbelle e Albert (2008) | bootstrap appaiato di due accordi sullo stesso campione | 2.5, 6.6 | da verificare | |
+| Zheng et al., MT-Bench | Nel giudizio a coppie l’ordine di presentazione può influire sulla scelta. La tabella 5 distingue S1, che comprende i pareggi e tratta le incoerenze come pareggi, da S2, che conserva i voti con un vincitore. [Articolo, tabella 5 e relativa didascalia](https://arxiv.org/html/2306.05685v4) | 2.4, 6.6 | ☑ verificato | ☐ sì |
+| Thakur et al. | Nei loro esperimenti giudici con percentuali di accordo simili si distinguono meglio usando il π di Scott, che tiene conto dell’accordo atteso per caso. [Articolo, figura 1 e appendice F](https://arxiv.org/html/2406.12624v6) | 2.5, 6.6 | ☑ verificato | |
+| Shi et al. | Su MTBench, quando le risposte hanno qualità vicina, cambia più spesso il vincitore invertendo l’ordine. La tendenza a favorire una specifica posizione varia anche con il giudice. [Articolo, appendice D.1, figura 5](https://arxiv.org/html/2406.07791v9) | 2.4 | ☑ verificato (precisato) | |
+| William A. Scott (1955), *Reliability of Content Analysis: The Case of Nominal Scale Coding* | Identificati autore, titolo, rivista e pagine (321–325). L’editore richiede accesso al testo. Resta da localizzare nell’originale la definizione di π e dell’accordo atteso dalle frequenze aggregate dei due annotatori. Nel frattempo la formula è consultabile in Thakur et al., appendice F. [Scheda dell’articolo](https://doi.org/10.1086/266577) · [JSTOR](https://www.jstor.org/stable/2746450) · [Fascicolo Oxford](https://academic.oup.com/poq/issue/19/3) · [Richiesta di copia tramite la biblioteca UNICAM](https://biblioteche.unicam.it/servizi/fornitura-articoli-parti-libro) | 2.5 | chiusa con limite · riesame §§2.5 e 6.6 | |
+| Klaus Krippendorff (2011), *Computing Krippendorff’s Alpha-Reliability*, bibliografia aggiornata nel 2013 | A p. 1, α = 1 − disaccordo osservato / disaccordo atteso. Per categorie ordinate la distanza dipende dalle frequenze dei ranghi compresi fra i due giudizi. Definizione a p. 6 ed esempio numerico a p. 8. [Testo dell’autore, University of Pennsylvania](https://www.asc.upenn.edu/sites/default/files/2021-03/Computing%20Krippendorff%27s%20Alpha-Reliability.pdf) | 2.5 | ☑ verificato | |
+| Sophie Vanbelle e Adelin Albert (2008), *A bootstrap method for comparing correlated kappa coefficients* | Per confrontare due κ sugli stessi soggetti si estraggono soggetti con reinserimento e si ricalcolano entrambi i coefficienti e la differenza sul medesimo campione. Il §2 riprende il metodo di McKenzie et al., il §3 lo estende a più κ. L’applicazione a π è un adattamento di Orc. [Testo degli autori, §§2–3](https://orbi.uliege.be/bitstream/2268/2259/1/Pre-print.pdf) · [Articolo pubblicato](https://doi.org/10.1080/00949650701410249) · [Protocollo, §6](../docs/PROTOCOLLO.md) | 2.5, 6.6 | ☑ verificato | |
 
 ### Router, cascate e costo
 

@@ -1,4 +1,4 @@
-# 5. Progettazione e realizzazione di OrcV2
+# 5. Progettazione e realizzazione di Orc
 
 <!--
 Si descrive la versione MISURATA in campagna (commit 64f693f per 000098, 000058, 000040; 87a7052 per 842 e 684),
@@ -47,4 +47,4 @@ non il codice di oggi. Fonte principale: `docs/TESI_master.md` §4.1 (riscritto 
 <!-- Test automatici senza spesa (fornitori finti); alla versione misurata 1461 test passati (messaggio di 87a7052); revisioni indipendenti delle feature. -->
 
 ## 5.8 Modifiche dopo la campagna, non misurate
-<!-- MS-1, MS-3, MS-5, MS-6, MS-7 (commit cac16c4; `docs/TESI_master.md` §4.2). Rimando al cap. 10. -->
+<!-- MS-1, MS-3, MS-5, MS-6, MS-7 (commit cac16c4; `docs/TESI_master.md` §4.2). Rimando al cap. 11. -->

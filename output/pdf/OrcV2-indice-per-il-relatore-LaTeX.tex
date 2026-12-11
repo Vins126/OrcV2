@@ -1,0 +1,165 @@
+% Indice di lavoro della tesi OrcV2.
+% Modello di riferimento: Matteo Belenchia, (Unofficial) Unicam Template for Thesis.
+% https://www.overleaf.com/latex/templates/unofficial-unicam-template-for-thesis/nptgrmpghfkh
+% Il file compila anche come progetto autonomo con la classe tufte-book.
+\PassOptionsToPackage{italian}{babel}
+\PassOptionsToPackage{no-math}{fontspec}
+\IfFileExists{unicam-diss.cls}{%
+  \documentclass[a4paper,twoside,symmetric,concrete,justified,sfsidenotes]{unicam-diss}
+}{%
+  \documentclass[a4paper,oneside,justified,nofonts]{tufte-book}
+  \IfFileExists{XCharter.sty}{\usepackage{XCharter}}{}
+}
+\usepackage{babel}
+\usepackage{geometry}
+\hypersetup{
+  pdftitle={OrcV2 - Indice della tesi},
+  pdfauthor={Vincenzo Mattioli},
+  pdfsubject={Indice per la revisione del relatore}
+}
+
+\newcounter{indicecapitolo}
+\newcounter{indicesezione}[indicecapitolo]
+\newcounter{indiceappendice}
+
+\newcommand{\IndexGroup}[1]{%
+  \par\addvspace{8pt}\noindent\textbf{#1}\par\nopagebreak[4]}
+\newcommand{\IndexChapter}[1]{%
+  \stepcounter{indicecapitolo}%
+  \IndexGroup{\makebox[2.15em][l]{\theindicecapitolo.}#1}}
+\newcommand{\IndexItem}[2]{%
+  \par\noindent\hspace*{1.15em}\makebox[2.65em][l]{#1}#2\par}
+\newcommand{\IndexSection}[1]{%
+  \stepcounter{indicesezione}%
+  \IndexItem{\theindicecapitolo.\theindicesezione}{#1}}
+\newcommand{\IndexFrontItem}[1]{\par\noindent\hspace*{1.15em}#1\par}
+\newcommand{\IndexAppendix}[1]{%
+  \stepcounter{indiceappendice}%
+  \IndexItem{\Alph{indiceappendice}.}{#1}}
+
+\begin{document}
+% L'indice di lavoro usa tutta la larghezza utile della pagina.
+\newgeometry{left=28mm, right=28mm, top=19mm, bottom=22mm,
+             marginparwidth=0pt, marginparsep=0pt, footskip=10mm}
+\fancypagestyle{indice}{%
+  \fancyhf{}%
+  \fancyhfoffset{0pt}%
+  \fancyfoot[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\pagestyle{indice}
+\raggedbottom
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+{\small Vincenzo Mattioli\enspace\textbar\enspace
+Corso di Laurea in Informatica\enspace\textbar\enspace Università di Camerino\par}
+\vspace{8pt}
+{\fontsize{25}{29}\selectfont\itshape OrcV2\enspace\textperiodcentered\enspace Indice della tesi\par}
+\vspace{6pt}
+\hrule height 0.35pt
+\vspace{4pt}
+
+\IndexGroup{Parti iniziali}
+\IndexFrontItem{Frontespizio}
+\IndexFrontItem{Dichiarazione di originalità e uso dell’IA}
+\IndexFrontItem{Abstract}
+\IndexFrontItem{Ringraziamenti (facoltativi)}
+\IndexFrontItem{Indice}
+\IndexFrontItem{Elenco delle figure}
+\IndexFrontItem{Elenco delle tabelle}
+\IndexFrontItem{Elenco dei simboli e delle abbreviazioni}
+
+\IndexChapter{Introduzione}
+\IndexSection{Il problema}
+\IndexSection{Domanda di ricerca e domanda secondaria}
+\IndexSection{Il problema come ottimizzazione vincolata}
+\IndexSection{Contributi}
+\IndexSection{Come il progetto è cambiato}
+\IndexSection{Struttura della tesi}
+
+\IndexChapter{Concetti di base}
+\IndexSection{Modelli linguistici e prezzi per token}
+\IndexSection{Agenti: il ciclo ReAct, gli strumenti, la sandbox}
+\IndexSection{Sistemi a più agenti}
+\IndexSection{Un modello come giudice}
+\IndexSection{Accordo fra valutatori}
+\IndexSection{Statistica con pochi campioni}
+\IndexSection{Valutare uno stimatore di probabilità}
+
+\IndexChapter{Stato dell’arte e posizionamento}
+\IndexSection{Sistemi multi-agente per il software e il loro costo}
+\IndexSection{Router e cascate di modelli}
+\IndexSection{Generazione di siti e i suoi benchmark}
+\IndexSection{Valutare con un giudice e accordo con le persone}
+\IndexSection{Cosa manca e dove si colloca OrcV2}
+
+\IndexChapter{Dalla previsione alla verifica}
+\IndexSection{L’idea iniziale: un router che prevede quale modello basta}
+\IndexSection{Esperimento: stimatori di correttezza del codice}
+\IndexSection{L’analisi dei router già pronti}
+\IndexSection{La decisione: verificare il risultato eseguito}
+
+\IndexChapter{Progettazione e realizzazione di OrcV2}
+\IndexSection{Architettura generale}
+\IndexSection{L’agente}
+\IndexSection{Isolamento}
+\IndexSection{Contabilità dei costi}
+\IndexSection{Lo sciame}
+\IndexSection{Il cancello eseguibile}
+\IndexSection{Qualità del software}
+\IndexSection{Modifiche dopo la campagna, non misurate}
+
+\newpage
+{\large\itshape OrcV2\enspace\textperiodcentered\enspace Indice della tesi\par}
+\vspace{5pt}
+\hrule height 0.35pt
+\vspace{4pt}
+\IndexChapter{Il banco di prova: come si misura la qualità}
+\IndexSection{Scelta dei compiti}
+\IndexSection{Il prompt uguale per tutti}
+\IndexSection{Esecuzione e rendering senza rete}
+\IndexSection{«Funziona»}
+\IndexSection{«Piace»: il giudice a coppie}
+\IndexSection{Validazione del giudice con voti umani (R1.10)}
+\IndexSection{Prova su Vibe Design Arena (R1.12)}
+\IndexSection{I margini \ensuremath{\tau}}
+
+\IndexChapter{Disegno sperimentale}
+\IndexSection{Le configurazioni a confronto}
+\IndexSection{Parità fra configurazioni}
+\IndexSection{Ipotesi dichiarate prima delle misure}
+\IndexSection{Il piano MVP}
+\IndexSection{Regole di analisi}
+\IndexSection{Gestione dei guasti}
+
+\IndexChapter{Risultati}
+\IndexSection{Costo}
+\IndexSection{«Funziona»}
+\IndexSection{Costo e «funziona» insieme}
+\IndexSection{«Piace»}
+\IndexSection{Le politiche semplici}
+\IndexSection{Dove vanno i soldi di C}
+\IndexSection{Tempo, iterazioni, strumenti, controlli alle tre larghezze}
+\IndexSection{Quanto è costato l’esperimento}
+
+\IndexChapter{Discussione}
+\IndexSection{Risposta alla domanda di ricerca}
+\IndexSection{Le ipotesi a confronto con i dati}
+\IndexSection{Minacce alla validità}
+\IndexSection{Lezioni di metodo}
+
+\IndexChapter{Conclusioni e sviluppi futuri}
+\IndexSection{Conclusioni}
+\IndexSection{Sviluppi futuri}
+
+\IndexGroup{Bibliografia}
+
+\IndexGroup{Appendici}
+\IndexAppendix{Compiti e contratti delle rotte}
+\IndexAppendix{Uno script d’interazione per intero}
+\IndexAppendix{La cornice del prompt}
+\IndexAppendix{Esempio di run}
+\IndexAppendix{Come riprodurre l’analisi}
+\IndexAppendix{Decisioni citate}
+
+\end{document}

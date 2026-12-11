@@ -30,6 +30,7 @@
 <!-- GPT-6.1 Sol via Codex CLI, cieco, due ordini, ∑ media; metadati registrati (TESI_master §5.12 punto 5). -->
 
 ## 6.6 Validazione del giudice con voti umani (R1.10)
+<!-- In stesura collegare il π usato qui alla definizione del §2.5. Per la formula citare Thakur et al., appendice F. Riesaminare Scott (1955) se nel frattempo è disponibile il testo integrale. -->
 <!--
 - Regola scritta prima dei voti (PROTOCOLLO §6): ∑ π, ∑ Δ = π(giudice-umani) − π(umani-umani), bootstrap su 10.000
   ripescaggi, soglie. ▣ Tabella dell'esito.

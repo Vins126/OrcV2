@@ -37,7 +37,7 @@ Scelta [F6] = b (5 dic 2026): solo cio' che la tesi usa, circa 8-10 pagine. Rego
 <!--
 - ∑ accordo percentuale; ∑ Scott's π = (p_o − p_e) / (1 − p_e); α ordinale di Krippendorff (solo definizione).
 - Esempio: R1.10, π(umani-umani) 0,048, π(giudice-umani) 0,345 (`docs/PROTOCOLLO.md` §6). Serve ai cap. 6.6-6.7.
-- Fonti: Scott 1955, Krippendorff, Thakur et al.
+- Fonti: per la formula di π, Thakur et al., appendice F; per α, Krippendorff. In stesura ricontrollare la voce Scott (1955) in fonti.md: aggiungere la citazione diretta e la pagina solo dopo aver letto l’originale.
 -->
 
 ## 2.6 Statistica con pochi campioni

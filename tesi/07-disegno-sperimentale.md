@@ -4,6 +4,7 @@
 <!-- ▣ Tabella dei bracci B, C, D, V, H (PROTOCOLLO §3); H previsto ma non eseguito (D55): dirlo. -->
 
 ## 7.2 Parita' fra configurazioni
+<!-- In stesura distinguere il +15 Elo comunicato al pianificatore (protocollo del 2 novembre, revisione 96a43bc) dal divario esterno, ancora da verificare su Website complessiva a quella data. La copia del 4 novembre dà +26 nella sola sottocategoria General Purpose. Vedi fonti.md, Design Arena. -->
 <!-- Modelli, strumenti, React con Vite, rete, ragionamento, temperatura, tetti (PROTOCOLLO §0 «Parita'»); limiti dichiarati. -->
 
 ## 7.3 Ipotesi dichiarate prima delle misure
